@@ -52,16 +52,15 @@ function Expertise() {
 
                 <div className="skill">
                   <FontAwesomeIcon icon={faReact} size="3x"/>
-                  <h3>Software & Performance Engineering</h3>
+                  <h3>GPU &amp; LLM Inference</h3>
                   <p>
-                    Specialized in building and optimizing scalable, distributed software solutions. Adept at identifying and resolving performance bottlenecks to ensure robust and efficient systems. I’ve also built diverse web applications from scratch, demonstrating proficiency in the SDLC process.
+                    I fine-tune and serve open-weight LLMs and measure how they run on real GPUs. I profile CUDA code, compare precisions, and test when adding GPUs pays off and when it doesn't.
                   </p>
                   <div className="flex-chips">
                     <span className="chip-title">Tech Stack:</span>
                     {[
-                      "Python", "Go", "Microservices", "API Optimization", "Query Profiling",
-                      "JMeter", "Locust", "PostgreSQL", "Redis", "Kafka", "Datadog", "Splunk",
-                      "SLO (p95/p99)", "Capacity Modeling", "Bottleneck Analysis"
+                      "CUDA", "Nsight Systems", "vLLM", "PyTorch", "Quantization (bf16/fp8/4-bit)",
+                      "LoRA", "Unsloth", "Hugging Face", "Slurm", "Multi-GPU", "A100", "Roofline Modeling"
                     ].map((label, index) => (
                       <Chip key={index} className='chip' label={label} />
                     ))}
@@ -70,17 +69,16 @@ function Expertise() {
 
                 <div className="skill">
                   <FontAwesomeIcon icon={faDocker} size="3x"/>
-                  <h3>DevOps, SRE & Applied AI</h3>
+                  <h3>Performance &amp; Capacity Engineering</h3>
                   <p>
-                    Skilled in managing cloud infrastructure and automating CI/CD DevOps pipelines. Experienced in capacity planning and cost optimization efforts. Built and managed CI/CD pipelines, led cloud migrations, and implemented infrastructure-as-code across multiple environments to boost efficiency and reduce operational overhead.
+                    I load test distributed systems, find the bottlenecks, and size the infrastructure they need. I have validated p95/p99 SLOs at peak load and built capacity models for $5M+ of lab infrastructure.
                   </p>
                   <div className="flex-chips">
                     <span className="chip-title">Tech Stack:</span>
                     {[
-                      "Microsoft Azure", "AWS", "GCP", "Kubernetes", "Docker", "Terraform",
-                      "Jenkins", "Azure DevOps", "YAML", "Git", "K8s Autoscaling (HPA/VPA)",
-                      "Cost Optimization/TCO", "BlazeMeter", "OpenAI", "Ollama", "LLM-based IE",
-                      "NumPy", "Pandas", "scikit-learn", "Matplotlib"
+                      "Load Testing", "SLO (p95/p99)", "Capacity Planning", "Bottleneck Analysis",
+                      "Locust", "JMeter", "BlazeMeter", "Go", "Python", "Datadog", "Splunk",
+                      "PostgreSQL", "Redis", "Kafka", "Microservices"
                     ].map((label, index) => (
                       <Chip key={index} className='chip' label={label} />
                     ))}
@@ -89,16 +87,16 @@ function Expertise() {
 
                 <div className="skill">
                   <FontAwesomeIcon icon={faPython} size="3x"/>
-                  <h3>Project Management & Leadership</h3>
+                  <h3>Cloud Infrastructure &amp; Leadership</h3>
                   <p>
-                    Experienced in leading cross-functional teams and aligning engineering initiatives with business goals. Adept at managing timelines, mitigating risks, and facilitating collaboration between stakeholders. Focused on delivering high-impact results through strategic planning, resource optimization, and continuous team development.
+                    I tune Kubernetes workloads, automate cloud infrastructure, and cut cloud costs. I grew a performance team from 5 to 23 engineers and ran client POCs for 20+ enterprise projects.
                   </p>
                   <div className="flex-chips">
                     <span className="chip-title">Core Skills:</span>
                     {[
-                      "Agile Methodologies", "Stakeholder Communication", "Risk Assessment", "Resource Allocation",
-                      "Cost Optimization", "Capacity Planning", "Team Mentorship", "Strategic Planning",
-                      "Data-Driven Decision Making"
+                      "Kubernetes (requests/limits, HPA)", "Docker", "Terraform", "GCP", "Microsoft Azure",
+                      "Azure DevOps", "CI/CD", "Cost Optimization", "Team Leadership", "Client POCs",
+                      "Stakeholder Management"
                     ].map((label, index) => (
                       <Chip key={index} className='chip' label={label} />
                     ))}

@@ -17,7 +17,7 @@ function Contact() {
               <div className="contact-card-name">Turn Ideas Into Reality</div>
             </div>
             <a
-              href="mailto:rvt2018@stern.nyu.edu"
+              href="mailto:rvt2018@nyu.edu"
               className="contact-card-button"
               onClick={() => trackEvent('contact_click', { method: 'email', location: 'contact-section' })}
             >

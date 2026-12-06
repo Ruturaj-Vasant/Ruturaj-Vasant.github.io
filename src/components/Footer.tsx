@@ -16,10 +16,10 @@ function Footer() {
           onClick={() => trackEvent('outbound_click', { destination: 'https://github.com/Ruturaj-Vasant', label: 'footer-github' })}
         ><GitHubIcon/></a>
         <a
-          href="https://www.linkedin.com/in/ruturaj-tambe-929364169/"
+          href="https://www.linkedin.com/in/ruturaj-tambe/"
           target="_blank"
           rel="noreferrer"
-          onClick={() => trackEvent('outbound_click', { destination: 'https://www.linkedin.com/in/ruturaj-tambe-929364169/', label: 'footer-linkedin' })}
+          onClick={() => trackEvent('outbound_click', { destination: 'https://www.linkedin.com/in/ruturaj-tambe/', label: 'footer-linkedin' })}
         ><LinkedInIcon/></a>
         <a
           href="/resume/Ruturaj_Tambe.pdf"

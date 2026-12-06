@@ -43,11 +43,11 @@ function Main({ mode = 'dark' }: { mode?: string }) {
           <GitHubIcon />
         </a>
         <a
-          href="https://www.linkedin.com/in/ruturaj-tambe-929364169/"
+          href="https://www.linkedin.com/in/ruturaj-tambe/"
           target="_blank"
           rel="noreferrer"
           aria-label="LinkedIn"
-          onClick={() => handleOutboundClick('https://www.linkedin.com/in/ruturaj-tambe-929364169/', 'hero-rail-linkedin')}
+          onClick={() => handleOutboundClick('https://www.linkedin.com/in/ruturaj-tambe/', 'hero-rail-linkedin')}
         >
           <LinkedInIcon />
         </a>
@@ -79,7 +79,7 @@ function Main({ mode = 'dark' }: { mode?: string }) {
           <div className="header">
             <h1>Ruturaj Tambe</h1>
             <p className="tagline">
-              Software Engineer 
+              Performance Engineer, AI Infrastructure
             </p>
             <div className="social_icons">
               <a
@@ -89,10 +89,10 @@ function Main({ mode = 'dark' }: { mode?: string }) {
                 onClick={() => handleOutboundClick('https://github.com/Ruturaj-Vasant', 'hero-body-github')}
               ><GitHubIcon/></a>
               <a
-                href="https://www.linkedin.com/in/ruturaj-tambe-929364169/"
+                href="https://www.linkedin.com/in/ruturaj-tambe/"
                 target="_blank"
                 rel="noreferrer"
-                onClick={() => handleOutboundClick('https://www.linkedin.com/in/ruturaj-tambe-929364169/', 'hero-body-linkedin')}
+                onClick={() => handleOutboundClick('https://www.linkedin.com/in/ruturaj-tambe/', 'hero-body-linkedin')}
               ><LinkedInIcon/></a>
               <a
                 href="/resume/Ruturaj_Tambe.pdf"
@@ -112,10 +112,10 @@ function Main({ mode = 'dark' }: { mode?: string }) {
               onClick={() => handleOutboundClick('https://github.com/Ruturaj-Vasant', 'hero-mobile-github')}
             ><GitHubIcon/></a>
             <a
-              href="https://www.linkedin.com/in/ruturaj-tambe-929364169/"
+              href="https://www.linkedin.com/in/ruturaj-tambe/"
               target="_blank"
               rel="noreferrer"
-              onClick={() => handleOutboundClick('https://www.linkedin.com/in/ruturaj-tambe-929364169/', 'hero-mobile-linkedin')}
+              onClick={() => handleOutboundClick('https://www.linkedin.com/in/ruturaj-tambe/', 'hero-mobile-linkedin')}
             ><LinkedInIcon/></a>
             <a
               href="/resume/Ruturaj_Tambe.pdf"
