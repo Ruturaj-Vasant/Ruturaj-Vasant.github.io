@@ -14,6 +14,8 @@ import { trackEvent } from '../analytics';
 type WorkItem = {
   title: string;
   repo: string;
+  // One-line description shown on the card; the full sentence goes in the title attribute.
+  short: string;
   summary: string;
   result: string;
   tags: string[];
@@ -30,6 +32,7 @@ const WORK: WorkItem[] = [
   {
     title: 'Multi-GPU Scaling on Commodity Machines',
     repo: 'https://github.com/Ruturaj-Vasant/cuda-multi-gpu-scaling',
+    short: 'When do more GPUs pay off? 1–7 GPUs across 4 machines, no NVLink.',
     summary: 'Measured when more GPUs pay off for PageRank, n-body, stencil, Monte Carlo and MLP training on 1–7 GPUs across 4 machines without NVLink, and built a model that predicts it from one-time hardware probes.',
     result: '2 GPUs: up to 1.96× on large graphs · model predicts time per step within 13%',
     tags: ['CUDA', 'Nsight Systems', 'Python', 'Multi-GPU'],
@@ -40,6 +43,7 @@ const WORK: WorkItem[] = [
   {
     title: 'LEKIN Lab',
     repo: 'https://github.com/Ruturaj-Vasant/Lekin_Web',
+    short: 'Scheduling algorithms in lekinpy for Prof. Pinedo’s LEKIN, run in the browser.',
     summary: 'Implemented job-scheduling algorithms (FCFS, SPT, EDD, WSPT, Johnson’s rule for flow shops) in lekinpy, the Python library for Prof. Pinedo’s LEKIN system, plus a framework for custom algorithms; built schedulekin.com, which runs them in the browser.',
     result: '500-operation problems rescheduled in under 180 ms, entirely in the browser',
     tags: ['Scheduling Algorithms', 'Python', 'Pyodide', 'TypeScript'],
@@ -51,6 +55,7 @@ const WORK: WorkItem[] = [
   {
     title: 'ImageNet Training Benchmark',
     repo: 'https://github.com/Ruturaj-Vasant/imagenet-performance-benchmark',
+    short: 'One Tiny-ImageNet epoch on an M3 Pro GPU, a cloud CPU and an NVIDIA T4.',
     summary: 'Trained four CNNs for one Tiny-ImageNet epoch with the same script on an Apple M3 Pro GPU, a GCP cloud CPU and an NVIDIA T4, and used roofline modeling to explain the gaps.',
     result: 'T4 14–36× faster than cloud CPU; roofline analysis across 3 devices',
     tags: ['PyTorch', 'Roofline', 'GPU', 'Benchmarking'],
@@ -61,6 +66,7 @@ const WORK: WorkItem[] = [
   {
     title: 'Distributed Heterogeneous Training',
     repo: 'https://github.com/Ruturaj-Vasant/Distributed_Hetrogeneous_Training',
+    short: 'ResNet-101 over Tailscale with a gRPC parameter server and Top-K compression.',
     summary: 'Trains ResNet-101 across a Mac (MPS) and a Windows NVIDIA laptop over Tailscale, with a gRPC parameter server, speed-proportional data sharding and Top-K gradient compression.',
     result: 'One ResNet-101 trained across Apple MPS and NVIDIA GPUs',
     tags: ['PyTorch', 'gRPC', 'Distributed Training'],
@@ -69,6 +75,7 @@ const WORK: WorkItem[] = [
   {
     title: 'AI Service in Container',
     repo: 'https://github.com/Ruturaj-Vasant/AI-Service-in-Container',
+    short: 'An MNIST CNN served as a REST API in Docker on Google Kubernetes Engine.',
     summary: 'A REST API that serves an MNIST CNN for inference, packaged in Docker and deployed on Google Kubernetes Engine.',
     result: 'Train-then-serve on GKE: Kubernetes Job → persistent volume → FastAPI',
     tags: ['Kubernetes', 'GKE', 'Docker', 'FastAPI'],
@@ -79,6 +86,7 @@ const WORK: WorkItem[] = [
   {
     title: 'GPU Provisioning with Terraform',
     repo: 'https://github.com/Ruturaj-Vasant/GPU_Creation_Script',
+    short: 'Terraform and gcloud script that tries GCP zones until a GPU VM is created.',
     summary: 'A GPU listed in a zone can still fail to provision, so this Terraform and gcloud script tries zones one by one and prints a summary table.',
     result: 'Searches GCP zones and provisions the first available GPU VM',
     tags: ['Terraform', 'GCP', 'Bash'],
@@ -96,11 +104,11 @@ function Project() {
   return (
     <div className="projects-container" id="projects">
       <h1>Selected work</h1>
-      <ol className="work-list">
+      <ol className="work-grid">
         {WORK.map((w) => {
           const extra = w.extraLink;
           return (
-          <li className="work-row" key={w.title}>
+          <li className="work-card" key={w.title}>
             <a
               className="work-media"
               href={w.repo}
@@ -126,47 +134,49 @@ function Project() {
             </a>
 
             <div className="work-body">
-              <h2 className="work-title">
-                <a
-                  href={w.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => trackLink(w.title, w.repo, 'title')}
-                >
-                  {w.title}
-                </a>
-              </h2>
-              <p className="work-desc">{w.summary}</p>
+              <div className="work-head">
+                <h2 className="work-title">
+                  <a
+                    href={w.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackLink(w.title, w.repo, 'title')}
+                  >
+                    {w.title}
+                  </a>
+                </h2>
+                <div className="work-links">
+                  <a
+                    href={w.repo}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${w.title} on GitHub`}
+                    title="GitHub"
+                    onClick={() => trackLink(w.title, w.repo, 'github-icon')}
+                  >
+                    <GitHubIcon fontSize="small" />
+                  </a>
+                  {extra && (
+                    <a
+                      href={extra.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${w.title}: ${extra.label}`}
+                      title={extra.label}
+                      onClick={() => trackLink(w.title, extra.href, extra.label.toLowerCase())}
+                    >
+                      <LaunchIcon fontSize="small" />
+                    </a>
+                  )}
+                </div>
+              </div>
               <div className="work-result">{w.result}</div>
+              <p className="work-desc" title={w.summary}>{w.short}</p>
               <ul className="work-tags" aria-label="Technologies">
                 {w.tags.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-              <div className="work-links">
-                <a
-                  href={w.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${w.title} on GitHub`}
-                  onClick={() => trackLink(w.title, w.repo, 'github-icon')}
-                >
-                  <GitHubIcon fontSize="small" />
-                  <span>GitHub</span>
-                </a>
-                {extra && (
-                  <a
-                    href={extra.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${w.title}: ${extra.label}`}
-                    onClick={() => trackLink(w.title, extra.href, extra.label.toLowerCase())}
-                  >
-                    <LaunchIcon fontSize="small" />
-                    <span>{extra.label}</span>
-                  </a>
-                )}
-              </div>
             </div>
           </li>
           );
