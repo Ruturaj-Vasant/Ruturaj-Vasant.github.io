@@ -251,29 +251,3 @@
   }
 }
 
-/* One-line "Beyond work" mention under the grid */
-.projects-container .beyond-work {
-  margin: 1.25rem 0 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--work-muted);
-
-  a {
-    color: var(--work-result);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
-}
-
-.beyond-work__label {
-  display: inline-block;
-  margin-right: 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}

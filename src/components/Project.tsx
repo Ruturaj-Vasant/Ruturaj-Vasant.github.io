@@ -9,11 +9,13 @@ import lekinImg from '../assets/images/Lekin_1.png';
 import imagenetImg from '../assets/images/imagenet-performance-benchmark.png';
 import aiServiceImg from '../assets/images/MNIST_result-AI-service-in-container-2.png';
 import gpuScriptImg from '../assets/images/GPU-creation-through-terraform.png';
+import bhumiImg from '../assets/images/bhumi-seva.jpg';
 import { trackEvent } from '../analytics';
 
 type WorkItem = {
   title: string;
-  repo: string;
+  // Omitted for private repos; the card then links to extraLink.
+  repo?: string;
   // One-line description shown on the card; the full sentence goes in the title attribute.
   short: string;
   summary: string;
@@ -94,6 +96,17 @@ const WORK: WorkItem[] = [
     imageAlt: 'Terminal output of the zone search and summary table',
     position: 'left top',
   },
+  {
+    title: 'Bhumi Seva',
+    short: 'Register environmental and heritage projects across India, find volunteers, share tools.',
+    summary: 'A community platform where people register environmental and heritage projects across India, find volunteers, share tools and track impact on a live map. Built as a personal project.',
+    result: 'Live community platform: projects, volunteers and shared tools on one map',
+    tags: ['Next.js', 'Supabase', 'Leaflet'],
+    image: bhumiImg,
+    imageAlt: 'Bhumi Seva home page',
+    position: 'center top',
+    extraLink: { label: 'Live', href: 'https://bhumi-seva.vercel.app' },
+  },
 ];
 
 function trackLink(project: string, destination: string, source: string) {
@@ -107,16 +120,18 @@ function Project() {
       <ol className="work-grid">
         {WORK.map((w) => {
           const extra = w.extraLink;
+          // Cards without a public repo link to their live site instead.
+          const main = w.repo || extra?.href || '#';
           return (
           <li className="work-card" key={w.title}>
             <a
               className="work-media"
-              href={w.repo}
+              href={main}
               target="_blank"
               rel="noreferrer"
               tabIndex={-1}
               aria-hidden="true"
-              onClick={() => trackLink(w.title, w.repo, 'image')}
+              onClick={() => trackLink(w.title, main, 'image')}
             >
               {w.image ? (
                 <img
@@ -137,25 +152,27 @@ function Project() {
               <div className="work-head">
                 <h2 className="work-title">
                   <a
-                    href={w.repo}
+                    href={main}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => trackLink(w.title, w.repo, 'title')}
+                    onClick={() => trackLink(w.title, main, 'title')}
                   >
                     {w.title}
                   </a>
                 </h2>
                 <div className="work-links">
-                  <a
-                    href={w.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${w.title} on GitHub`}
-                    title="GitHub"
-                    onClick={() => trackLink(w.title, w.repo, 'github-icon')}
-                  >
-                    <GitHubIcon fontSize="small" />
-                  </a>
+                  {w.repo && (
+                    <a
+                      href={w.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${w.title} on GitHub`}
+                      title="GitHub"
+                      onClick={() => trackLink(w.title, w.repo as string, 'github-icon')}
+                    >
+                      <GitHubIcon fontSize="small" />
+                    </a>
+                  )}
                   {extra && (
                     <a
                       href={extra.href}
@@ -182,18 +199,6 @@ function Project() {
           );
         })}
       </ol>
-      <p className="beyond-work">
-        <span className="beyond-work__label">Beyond work</span>
-        <a
-          href="https://bhumi-seva.vercel.app"
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => trackLink('Bhumi Seva', 'https://bhumi-seva.vercel.app', 'beyond-work')}
-        >
-          Bhumi Seva
-        </a>
-        : a free platform to register environmental and heritage projects across India, find volunteers and track impact on a live map.
-      </p>
     </div>
   );
 }
