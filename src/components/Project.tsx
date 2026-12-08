@@ -96,6 +96,10 @@ const WORK: WorkItem[] = [
     imageAlt: 'Terminal output of the zone search and summary table',
     position: 'left top',
   },
+];
+
+// Personal projects outside the AI-infrastructure focus, shown in their own section.
+const BEYOND: WorkItem[] = [
   {
     title: 'Bhumi Seva',
     short: 'Register environmental and heritage projects across India, find volunteers, share tools.',
@@ -113,91 +117,98 @@ function trackLink(project: string, destination: string, source: string) {
   trackEvent('project_link_click', { project, destination, source });
 }
 
+function WorkCard({ w }: { w: WorkItem }) {
+  const extra = w.extraLink;
+  // Cards without a public repo link to their live site instead.
+  const main = w.repo || extra?.href || '#';
+  return (
+    <li className="work-card">
+      <a
+        className="work-media"
+        href={main}
+        target="_blank"
+        rel="noreferrer"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={() => trackLink(w.title, main, 'image')}
+      >
+        {w.image ? (
+          <img
+            src={w.image}
+            alt={w.imageAlt || ''}
+            loading="lazy"
+            className={w.fit === 'contain' ? 'is-contain' : undefined}
+            style={w.position ? { objectPosition: w.position } : undefined}
+          />
+        ) : (
+          <span className="work-placeholder">
+            <DeviceHubIcon className="work-placeholder__icon" />
+          </span>
+        )}
+      </a>
+
+      <div className="work-body">
+        <div className="work-head">
+          <h2 className="work-title">
+            <a
+              href={main}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackLink(w.title, main, 'title')}
+            >
+              {w.title}
+            </a>
+          </h2>
+          <div className="work-links">
+            {w.repo && (
+              <a
+                href={w.repo}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${w.title} on GitHub`}
+                title="GitHub"
+                onClick={() => trackLink(w.title, w.repo as string, 'github-icon')}
+              >
+                <GitHubIcon fontSize="small" />
+              </a>
+            )}
+            {extra && (
+              <a
+                href={extra.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${w.title}: ${extra.label}`}
+                title={extra.label}
+                onClick={() => trackLink(w.title, extra.href, extra.label.toLowerCase())}
+              >
+                <LaunchIcon fontSize="small" />
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="work-result">{w.result}</div>
+        <p className="work-desc" title={w.summary}>{w.short}</p>
+        <ul className="work-tags" aria-label="Technologies">
+          {w.tags.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
 function Project() {
   return (
     <div className="projects-container" id="projects">
       <h1>Selected work</h1>
       <ol className="work-grid">
-        {WORK.map((w) => {
-          const extra = w.extraLink;
-          // Cards without a public repo link to their live site instead.
-          const main = w.repo || extra?.href || '#';
-          return (
-          <li className="work-card" key={w.title}>
-            <a
-              className="work-media"
-              href={main}
-              target="_blank"
-              rel="noreferrer"
-              tabIndex={-1}
-              aria-hidden="true"
-              onClick={() => trackLink(w.title, main, 'image')}
-            >
-              {w.image ? (
-                <img
-                  src={w.image}
-                  alt={w.imageAlt || ''}
-                  loading="lazy"
-                  className={w.fit === 'contain' ? 'is-contain' : undefined}
-                  style={w.position ? { objectPosition: w.position } : undefined}
-                />
-              ) : (
-                <span className="work-placeholder">
-                  <DeviceHubIcon className="work-placeholder__icon" />
-                </span>
-              )}
-            </a>
+        {WORK.map((w) => <WorkCard w={w} key={w.title} />)}
+      </ol>
 
-            <div className="work-body">
-              <div className="work-head">
-                <h2 className="work-title">
-                  <a
-                    href={main}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => trackLink(w.title, main, 'title')}
-                  >
-                    {w.title}
-                  </a>
-                </h2>
-                <div className="work-links">
-                  {w.repo && (
-                    <a
-                      href={w.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${w.title} on GitHub`}
-                      title="GitHub"
-                      onClick={() => trackLink(w.title, w.repo as string, 'github-icon')}
-                    >
-                      <GitHubIcon fontSize="small" />
-                    </a>
-                  )}
-                  {extra && (
-                    <a
-                      href={extra.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${w.title}: ${extra.label}`}
-                      title={extra.label}
-                      onClick={() => trackLink(w.title, extra.href, extra.label.toLowerCase())}
-                    >
-                      <LaunchIcon fontSize="small" />
-                    </a>
-                  )}
-                </div>
-              </div>
-              <div className="work-result">{w.result}</div>
-              <p className="work-desc" title={w.summary}>{w.short}</p>
-              <ul className="work-tags" aria-label="Technologies">
-                {w.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-          );
-        })}
+      <h1 className="beyond-heading">Beyond work</h1>
+      <ol className="work-grid work-grid--single">
+        {BEYOND.map((w) => <WorkCard w={w} key={w.title} />)}
       </ol>
     </div>
   );

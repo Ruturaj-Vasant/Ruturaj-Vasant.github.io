@@ -251,3 +251,19 @@
   }
 }
 
+
+/* "Beyond work": a separate heading with one card centered at the same width as the grid cards */
+.projects-container .beyond-heading {
+  margin-top: 3rem;
+}
+
+.work-grid--single {
+  grid-template-columns: minmax(0, calc((100% - 1.5rem) / 2));
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .work-grid--single {
+    grid-template-columns: 1fr;
+  }
+}
