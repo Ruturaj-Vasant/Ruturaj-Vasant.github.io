@@ -30,17 +30,6 @@ type WorkItem = {
 
 const WORK: WorkItem[] = [
   {
-    title: 'Multi-GPU Scaling on Commodity Machines',
-    repo: 'https://github.com/Ruturaj-Vasant/cuda-multi-gpu-scaling',
-    short: 'When do more GPUs pay off? 1–7 GPUs across 4 machines, no NVLink.',
-    summary: 'Measured when more GPUs pay off for PageRank, n-body, stencil, Monte Carlo and MLP training on 1–7 GPUs across 4 machines without NVLink, and built a model that predicts it from one-time hardware probes.',
-    result: '2 GPUs: up to 1.96× on large graphs · model predicts time per step within 13%',
-    tags: ['CUDA', 'Nsight Systems', 'Python', 'Multi-GPU'],
-    image: multiGpuImg,
-    imageAlt: 'Chart of multi-GPU speedup over the fastest single GPU, from 2 to 7 GPUs',
-    fit: 'contain',
-  },
-  {
     title: 'LEKIN Lab',
     repo: 'https://github.com/Ruturaj-Vasant/Lekin_Web',
     short: 'Scheduling algorithms in lekinpy for Prof. Pinedo’s LEKIN, run in the browser.',
@@ -51,6 +40,17 @@ const WORK: WorkItem[] = [
     imageAlt: 'lekinpy WSPT example with its Gantt chart',
     position: 'left top',
     extraLink: { label: 'Live', href: 'https://schedulekin.com' },
+  },
+  {
+    title: 'Multi-GPU Scaling on Commodity Machines',
+    repo: 'https://github.com/Ruturaj-Vasant/cuda-multi-gpu-scaling',
+    short: 'When do more GPUs pay off? 1–7 GPUs across 4 machines, no NVLink.',
+    summary: 'Measured when more GPUs pay off for PageRank, n-body, stencil, Monte Carlo and MLP training on 1–7 GPUs across 4 machines without NVLink, and built a model that predicts it from one-time hardware probes.',
+    result: '2 GPUs: up to 1.96× on large graphs · model predicts time per step within 13%',
+    tags: ['CUDA', 'Nsight Systems', 'Python', 'Multi-GPU'],
+    image: multiGpuImg,
+    imageAlt: 'Chart of multi-GPU speedup over the fastest single GPU, from 2 to 7 GPUs',
+    fit: 'contain',
   },
   {
     title: 'ImageNet Training Benchmark',
@@ -182,6 +182,18 @@ function Project() {
           );
         })}
       </ol>
+      <p className="beyond-work">
+        <span className="beyond-work__label">Beyond work</span>
+        <a
+          href="https://bhumi-seva.vercel.app"
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => trackLink('Bhumi Seva', 'https://bhumi-seva.vercel.app', 'beyond-work')}
+        >
+          Bhumi Seva
+        </a>
+        : a free platform to register environmental and heritage projects across India, find volunteers and track impact on a live map.
+      </p>
     </div>
   );
 }
