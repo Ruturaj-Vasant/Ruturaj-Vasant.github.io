@@ -109,7 +109,7 @@ const BEYOND: WorkItem[] = [
     image: bhumiImg,
     imageAlt: 'Bhumi Seva home page',
     position: 'center top',
-    extraLink: { label: 'Live', href: 'https://bhumi-seva.vercel.app' },
+    extraLink: { label: 'Live', href: 'https://bhumiseva.org' },
   },
 ];
 
