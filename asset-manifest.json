@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.bd79bf6d.css",
-    "main.js": "/static/js/main.cd4c09d5.js",
+    "main.css": "/static/css/main.f2d619a0.css",
+    "main.js": "/static/js/main.c5264e03.js",
     "static/media/imagenet-performance-benchmark.png": "/static/media/imagenet-performance-benchmark.2e92a66d4c463d51d849.png",
     "static/media/Lekin_1.png": "/static/media/Lekin_1.69b283ad9cd4178a690b.png",
     "static/media/bg-light.png": "/static/media/bg-light.bac0efb485244a522981.png",
@@ -9,12 +9,13 @@
     "static/media/GPU-creation-through-terraform.png": "/static/media/GPU-creation-through-terraform.98f6d40721394333a79b.png",
     "static/media/mn_scaling.png": "/static/media/mn_scaling.996f4e64ff3080079c5a.png",
     "static/media/ProfilePic.jpg": "/static/media/ProfilePic.44cabd1ebaa1e8da6d40.jpg",
+    "static/media/bhumi-seva.jpg": "/static/media/bhumi-seva.54da3858db74cb34854b.jpg",
     "index.html": "/index.html",
-    "main.bd79bf6d.css.map": "/static/css/main.bd79bf6d.css.map",
-    "main.cd4c09d5.js.map": "/static/js/main.cd4c09d5.js.map"
+    "main.f2d619a0.css.map": "/static/css/main.f2d619a0.css.map",
+    "main.c5264e03.js.map": "/static/js/main.c5264e03.js.map"
   },
   "entrypoints": [
-    "static/css/main.bd79bf6d.css",
-    "static/js/main.cd4c09d5.js"
+    "static/css/main.f2d619a0.css",
+    "static/js/main.c5264e03.js"
   ]
 }
