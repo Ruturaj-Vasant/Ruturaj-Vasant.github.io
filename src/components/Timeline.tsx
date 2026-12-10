@@ -24,7 +24,7 @@ function Timeline() {
       title: "Research Assistant",
       subtitle: "Wilf Family Department of Politics, NYU",
       date: "Apr 2025 - May 2026",
-      description: "Fine-tuned and served open-weight LLMs (Qwen3/3.5, 4B to 14B) with vLLM on A100 and RTX 4070 GPUs for structured data extraction from long documents. vLLM ran about 25× faster than plain Hugging Face generation on the same GPU. On an A100, one extraction took 0.30 s (4B), 0.51 s (9B) and 1.3 s (14B). 4-bit kept the same accuracy (255 vs. 254 of 295) at 5.65 GB peak memory.",
+      description: "Fine-tuned and served small open-weight LLMs with vLLM on A100 and RTX 4070 GPUs for structured data extraction from long documents. vLLM ran about 25× faster than plain Hugging Face generation on the same GPU. On an A100, one extraction took 0.3 to 1.3 s, depending on model size. 4-bit kept the same accuracy (255 vs. 254 of 295) at 5.65 GB peak memory.",
       tech: "vLLM · PyTorch · LoRA · Unsloth · Quantization · Slurm · A100",
       icon: <FontAwesomeIcon icon={faBriefcase} />,
       category: "Research",
