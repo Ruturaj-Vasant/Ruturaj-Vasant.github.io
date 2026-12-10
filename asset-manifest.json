@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.9d907903.css",
-    "main.js": "/static/js/main.b1ccd829.js",
+    "main.js": "/static/js/main.00d6ee32.js",
     "static/media/imagenet-performance-benchmark.png": "/static/media/imagenet-performance-benchmark.2e92a66d4c463d51d849.png",
     "static/media/Lekin_1.png": "/static/media/Lekin_1.69b283ad9cd4178a690b.png",
     "static/media/bg-light.png": "/static/media/bg-light.bac0efb485244a522981.png",
@@ -12,10 +12,10 @@
     "static/media/bhumi-seva.jpg": "/static/media/bhumi-seva.54da3858db74cb34854b.jpg",
     "index.html": "/index.html",
     "main.9d907903.css.map": "/static/css/main.9d907903.css.map",
-    "main.b1ccd829.js.map": "/static/js/main.b1ccd829.js.map"
+    "main.00d6ee32.js.map": "/static/js/main.00d6ee32.js.map"
   },
   "entrypoints": [
     "static/css/main.9d907903.css",
-    "static/js/main.b1ccd829.js"
+    "static/js/main.00d6ee32.js"
   ]
 }
